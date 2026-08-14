@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Tu Nombre] — Cloud & Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14161c;
+    --panel:#1b1e26;
+    --panel-border:#2a2e3a;
+    --text:#e7e6e1;
+    --text-dim:#9498a3;
+    --accent:#5eead4;
+    --accent-dim:#3a7d72;
+    --warn:#d4a056;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:var(--accent);}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* Header / hero */
+  header{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--panel-border);
+  }
+  .status-row{
+    display:flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;color:var(--accent);
+    text-transform:uppercase;letter-spacing:.08em;
+    margin-bottom:18px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 8px var(--accent);
+  }
+  h1{
+    font-size:clamp(32px,5vw,48px);
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--text-dim);
+    font-size:16px;
+    margin:0 0 20px;
+  }
+  .lede{
+    max-width:60ch;
+    color:var(--text-dim);
+    font-size:16px;
+    margin:0 0 28px;
+  }
+  .links{display:flex;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono', monospace;font-size:14px;}
+  .links a{
+    color:var(--text);
+    text-decoration:none;
+    border:1px solid var(--panel-border);
+    padding:8px 14px;
+    border-radius:var(--radius);
+  }
+  .links a:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* Section shell */
+  section{padding:48px 0;border-bottom:1px solid var(--panel-border);}
+  .section-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;color:var(--text-dim);
+    text-transform:uppercase;letter-spacing:.1em;
+    margin:0 0 20px;
+  }
+
+  /* Projects as "services" */
+  .service{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .service-top{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  }
+  .service-name{font-size:17px;font-weight:600;margin:0;}
+  .service-status{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;color:var(--accent);
+    display:flex;align-items:center;gap:6px;
+    white-space:nowrap;
+  }
+  .service-status .dot{width:6px;height:6px;}
+  .service-desc{color:var(--text-dim);font-size:14px;margin:8px 0 12px;}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;color:var(--text-dim);
+    border:1px solid var(--panel-border);
+    padding:3px 8px;border-radius:var(--radius);
+  }
+  .service-link{font-family:'IBM Plex Mono', monospace;font-size:13px;}
+
+  /* Skills as a resource-usage style list */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:600px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-group h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;color:var(--warn);
+    text-transform:uppercase;letter-spacing:.06em;
+    margin:0 0 10px;
+  }
+  .skill-group ul{list-style:none;padding:0;margin:0;}
+  .skill-group li{
+    color:var(--text-dim);font-size:14px;
+    padding:6px 0;border-bottom:1px dashed var(--panel-border);
+  }
+
+  /* Certifications timeline */
+  .cert{
+    display:flex;gap:16px;align-items:baseline;
+    padding:12px 0;border-bottom:1px dashed var(--panel-border);
+  }
+  .cert:last-child{border-bottom:none;}
+  .cert-date{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--text-dim);min-width:70px;}
+  .cert-name{font-size:15px;}
+  .cert-issuer{color:var(--text-dim);font-size:13px;}
+
+  footer{padding:32px 0;text-align:center;color:var(--text-dim);font-size:13px;font-family:'IBM Plex Mono', monospace;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="status-row"><span class="dot"></span> disponible para nuevas oportunidades</div>
+    <h1>[Tu Nombre]</h1>
+    <p class="role mono">Linux & Cloud — en camino a Azure Administrator (AZ-104)</p>
+    <p class="lede">
+      Construyo y documento infraestructura real: servidores Linux configurados desde cero
+      y entornos en Azure. Este es el registro de esos proyectos.
+    </p>
+    <div class="links">
+      <a href="mailto:[email protected]">Email</a>
+      <a href="https://github.com/tu-usuario" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/tu-usuario" target="_blank">LinkedIn</a>
+      <a href="#" download>Descargar CV</a>
+    </div>
+  </header>
+
+  <section id="proyectos">
+    <p class="section-label">// proyectos</p>
+
+    <div class="service">
+      <div class="service-top">
+        <p class="service-name">Servidor web Nginx en Linux</p>
+        <span class="service-status"><span class="dot"></span>operativo</span>
+      </div>
+      <p class="service-desc">
+        Montaje y configuración de un servidor web desde cero en Ubuntu Server:
+        instalación, hardening básico, HTTPS con Let's Encrypt y firewall con ufw.
+      </p>
+      <div class="tags">
+        <span class="tag">linux</span><span class="tag">nginx</span><span class="tag">bash</span><span class="tag">ufw</span>
+      </div>
+      <a class="service-link" href="https://github.com/tu-usuario/servidor-web-nginx" target="_blank">→ ver repositorio</a>
+    </div>
+
+    <div class="service">
+      <div class="service-top">
+        <p class="service-name">Laboratorio Azure — VM + red virtual</p>
+        <span class="service-status"><span class="dot"></span>operativo</span>
+      </div>
+      <p class="service-desc">
+        Despliegue de una máquina virtual en Azure con red virtual, grupo de seguridad
+        y almacenamiento, como parte de la preparación para AZ-104.
+      </p>
+      <div class="tags">
+        <span class="tag">azure</span><span class="tag">networking</span><span class="tag">iam</span>
+      </div>
+      <a class="service-link" href="https://github.com/tu-usuario/az104-labs" target="_blank">→ ver repositorio</a>
+    </div>
+
+    <div class="service">
+      <div class="service-top">
+        <p class="service-name">[Tu próximo proyecto]</p>
+        <span class="service-status mono" style="color:var(--text-dim)"><span class="dot" style="background:var(--text-dim);box-shadow:none;"></span>en progreso</span>
+      </div>
+      <p class="service-desc">Descripción breve de qué construiste y qué problema resuelve.</p>
+      <div class="tags"><span class="tag">tecnología</span></div>
+      <a class="service-link" href="#" target="_blank">→ ver repositorio</a>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">// stack</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Sistemas</h3>
+        <ul>
+          <li>Linux (Ubuntu / Debian)</li>
+          <li>Administración de servidores</li>
+          <li>Bash scripting</li>
+          <li>Redes básicas / firewall</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Cloud</h3>
+        <ul>
+          <li>Microsoft Azure (VMs, redes, storage)</li>
+          <li>Gestión de identidades</li>
+          <li>Monitoreo de recursos</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificaciones">
+    <p class="section-label">// certificaciones</p>
+    <div class="cert">
+      <span class="cert-date mono">2025</span>
+      <div>
+        <p class="cert-name">Microsoft Certified: Azure Fundamentals</p>
+        <p class="cert-issuer">AZ-900 · Microsoft</p>
+      </div>
+    </div>
+    <div class="cert">
+      <span class="cert-date mono">en curso</span>
+      <div>
+        <p class="cert-name">Microsoft Certified: Azure Administrator Associate</p>
+        <p class="cert-issuer">AZ-104 · Microsoft</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    actualizado · [mes 2026] · construido con Linux, café y GitHub Pages
+  </footer>
+</div>
+
+</body>
+</html>
